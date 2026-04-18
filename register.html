@@ -11,60 +11,58 @@
 <body class="auth-body">
 
   <div class="auth-wrapper">
-    <!-- LEFT SIDE: IMAGE -->
-    <div class="auth-image-side">
-      <a href="index.html" class="back-btn">Back to website →</a>
-      <div class="auth-image-content">
-        <h1 class="auth-logo">EventiX</h1>
-      </div>
-      <div class="auth-image-content">
-        <h2 class="auth-quote">Capturing Moments,<br>Creating Memories</h2>
-        <div class="auth-dots">
-          <div class="auth-dot active"></div>
-          <div class="auth-dot"></div>
-          <div class="auth-dot"></div>
-        </div>
-      </div>
+    <div class="auth-header">
+      <h1 class="auth-logo">EventiX</h1>
+      <h2>Create your account ✨</h2>
+      <p class="sub-text">Already have an account? <a href="login.html">Login</a></p>
     </div>
 
-    <!-- RIGHT SIDE: FORM -->
-    <div class="auth-form-side">
-      <h2>Create an account</h2>
-      <p class="sub-text">Already have an account? <a href="login.html">Log in</a></p>
+    <form onsubmit="handleRegister(event)" class="split-form" autocomplete="off">
+      
+      <div class="form-group">
+        <label for="reg-username">Username</label>
+        <input type="text" id="reg-username" placeholder="Choose a unique username" required autocomplete="off">
+      </div>
 
-      <form onsubmit="handleRegister(event)" class="split-form" autocomplete="off">
-        
-        <input type="text" id="reg-username" placeholder="Username" required autocomplete="off">
-        <input type="email" id="reg-email" placeholder="Email" required autocomplete="off">
-        <input type="password" id="reg-password" placeholder="Enter your password" required autocomplete="new-password">
+      <div class="form-group">
+        <label for="reg-email">Email</label>
+        <input type="email" id="reg-email" placeholder="Enter your email address" required autocomplete="off">
+      </div>
 
+      <div class="form-group">
+        <label for="reg-password">Password</label>
+        <input type="password" id="reg-password" placeholder="Create a strong password" required autocomplete="new-password">
+      </div>
+
+      <div class="form-group">
+        <label for="reg-role">Select Role</label>
         <select id="reg-role" required>
           <option value="" disabled selected hidden>Select your role</option>
           <option value="user">User</option>
           <option value="organizer">Organizer</option>
+          <option value="admin">Admin</option>
         </select>
-
-        <div class="checkbox-group">
-          <input type="checkbox" id="terms" required>
-          <label for="terms">I agree to the <a href="#">Terms & Conditions</a></label>
-        </div>
-
-        <button type="submit" class="btn-auth">Create account</button>
-      </form>
-
-      <div class="auth-divider">
-        <span>Or register with</span>
       </div>
 
-      <div class="social-buttons">
-        <button class="btn-social">
-          <i class="fa-brands fa-google" style="color: #ea4335;"></i> Google
-        </button>
-        <button class="btn-social">
-          <i class="fa-brands fa-apple"></i> Apple
-        </button>
+      <div class="checkbox-group">
+        <input type="checkbox" id="terms" required>
+        <label for="terms">I agree to the <a href="#">Terms & Conditions</a></label>
       </div>
 
+      <button type="submit" class="btn-auth">Register</button>
+    </form>
+
+    <div class="auth-divider">
+      <span>Or register with</span>
+    </div>
+
+    <div class="social-buttons">
+      <button class="btn-social">
+        <i class="fa-brands fa-google" style="color: #ea4335;"></i> Google
+      </button>
+      <button class="btn-social">
+        <i class="fa-brands fa-apple"></i> Apple
+      </button>
     </div>
   </div>
 

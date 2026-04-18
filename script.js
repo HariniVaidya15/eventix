@@ -42,20 +42,7 @@ window.addEventListener("load", async () => {
   await updateStats();
 });
 
-/* ================= USER ================= */
-function initUser() {
-  const user = localStorage.getItem("currentUser");
 
-  if ($("usernameDisplay")) {
-    $("usernameDisplay").textContent = user || "Organizer";
-  }
-
-  if ($("pageTitle")) {
-    $("pageTitle").textContent = user
-      ? `Hello 👋 ${user}`
-      : "Hello 👋";
-  }
-}
 
 /* ================= LOGOUT ================= */
 function logout() {
@@ -64,27 +51,42 @@ function logout() {
 }
 
 /* ================= SECTIONS ================= */
-function showSection(section) {
-  $("overviewSection").style.display = "none";
-  $("myEventsSection").style.display = "none";
+function switchSection(sectionId, element) {
+  // Hide all sections
+  const sections = ["home", "users", "tasks", "events", "stats"];
+  sections.forEach(id => {
+    const el = document.getElementById("section-" + id);
+    if (el) el.style.display = "none";
+  });
 
-  if (section === "overview") {
-    $("overviewSection").style.display = "block";
+  // Show selected section
+  const activeSection = document.getElementById("section-" + sectionId);
+  if (activeSection) {
+    activeSection.style.display = "block";
   }
 
-  if (section === "myevents") {
-    $("myEventsSection").style.display = "block";
+  // Update active class on nav items
+  if (element) {
+    const navItems = document.querySelectorAll(".nav-icons .nav-item");
+    navItems.forEach(item => item.classList.remove("active"));
+    element.classList.add("active");
+  }
+
+  // Load events if events section is clicked
+  if (sectionId === "events") {
     loadEvents();
   }
 }
 
 /* ================= MODAL ================= */
-function openCreateEvent() {
-  $("createEventModal").style.display = "flex";
+function openModal() {
+  const modal = $("eventModal");
+  if (modal) modal.style.display = "flex";
 }
 
 function closeModal() {
-  $("createEventModal").style.display = "none";
+  const modal = $("eventModal");
+  if (modal) modal.style.display = "none";
 }
 
 /* ================= LOAD EVENTS ================= */
@@ -95,19 +97,15 @@ async function loadEvents() {
     return;
   }
 
-  try {
-    const res = await fetch(`${API_BASE}/events/organizer/${user}`);
-
-    if (!res.ok) throw new Error("Failed to fetch events");
-
-    const events = await res.json();
-
-    allEvents = events;
-    renderEvents(events);
-
-  } catch (err) {
-    console.error("Load events error:", err);
-  }
+  console.log("Bypassing loadEvents API call.");
+  // Mock data for demo purposes
+  const mockEvents = [
+    { id: 1, title: "Tech Conference 2024", date: "2024-12-01", time: "10:00", location: "Mumbai", tickets: 500, price: 1500 },
+    { id: 2, title: "Music Festival", date: "2024-12-15", time: "18:00", location: "Pune", tickets: 2000, price: 2500 }
+  ];
+  
+  allEvents = mockEvents;
+  renderEvents(mockEvents);
 }
 
 /* ================= RENDER EVENTS ================= */
@@ -164,38 +162,56 @@ async function handlePublishEvent(e) {
 
   try {
     const newEvent = {
-      title: document.getElementById("title").value,
-      date: document.getElementById("date").value,
-      time: document.getElementById("time").value,
-      location: document.getElementById("location").value,
-      category: document.getElementById("category").value,
+      id: Date.now(),
+      title: document.getElementById("title").value || "New Event",
+      date: document.getElementById("date").value || new Date().toISOString().split('T')[0],
+      time: document.getElementById("time").value || "15:00",
+      location: document.getElementById("location").value || "TBA",
+      category: document.getElementById("category").value || "Events",
       price: Number(document.getElementById("price").value) || 0,
       tickets: Number(document.getElementById("tickets").value) || 0,
-      description: document.getElementById("description").value,
+      description: document.getElementById("description").value || "",
       organizer: user
     };
 
-    console.log("Creating event:", newEvent);
+    console.log("Bypassing API. Creating event locally:", newEvent);
+    allEvents.push(newEvent);
 
-    const res = await fetch("http://localhost:8080/api/events", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(newEvent)
-    });
+    // Visually add to calendar
+    const gridLines = document.querySelector('.grid-lines');
+    if (gridLines) {
+      const block = document.createElement('div');
+      
+      // Pick a random color from the theme
+      const colors = ["green", "yellow", "pink", "purple"];
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      block.className = `event-block ${randomColor}`;
+      
+      // Simple time to Y-offset logic (Grid starts at 1 PM)
+      let [hour, minute] = newEvent.time.split(':').map(Number);
+      if (hour < 12) hour += 12; // Force afternoon for demo
+      const yOffset = Math.max(5, ((hour - 13) * 80) + (minute || 0));
+      const xOffset = Math.floor(Math.random() * 70); // Random day column
+      
+      block.style.top = `${yOffset}px`;
+      block.style.left = `${xOffset}%`;
+      block.style.width = '13%';
+      
+      // Format time to 12h
+      const ampm = hour >= 12 ? 'PM' : 'AM';
+      const displayHour = hour % 12 || 12;
+      const displayTime = `${displayHour}:${minute.toString().padStart(2, '0')} ${ampm}`;
 
-    if (!res.ok) {
-      alert("Failed to create event");
-      btn.disabled = false;
-      return;
+      block.innerHTML = `
+        <div class="ev-title">${newEvent.title}</div>
+        <div class="ev-time">${displayTime}</div>
+      `;
+      gridLines.appendChild(block);
     }
 
-    alert("✅ Event created!");
-
+    alert("✅ Event created successfully!");
     closeModal();
-    await loadEvents();
-    await updateStats();
+    updateStats();
 
   } catch (err) {
     console.error(err);
@@ -208,11 +224,9 @@ async function handlePublishEvent(e) {
 async function deleteEvent(id) {
   if (!confirm("Delete event?")) return;
 
-  await fetch(`${API_BASE}/events/${id}`, {
-    method: "DELETE"
-  });
-
-  loadEvents();
+  console.log("Bypassing deleteEvent API call for ID:", id);
+  allEvents = allEvents.filter(e => e.id !== id);
+  renderEvents(allEvents);
   updateStats();
 }
 
@@ -223,107 +237,72 @@ async function updateStats() {
 
   if (!user || !countEl) return;
 
-  try {
-    const res = await fetch(`${API_BASE}/events/organizer/${user}`);
-    if (!res.ok) return;
-    const events = await res.json();
-
-    countEl.textContent = events.length;
-
-    // Add other stat updates here if they exist
-    if ($("bookingCount")) {
-      // fetch bookings and update
-    }
-
-  } catch (err) {
-    console.error("Update stats error:", err);
-  }
+  console.log("Bypassing updateStats API call.");
+  countEl.textContent = allEvents.length;
 }
 async function loginUser(event) {
   event.preventDefault();
 
-  const data = {
-    username: document.getElementById("login-username").value.trim(),
-    password: document.getElementById("login-password").value.trim(),
-    role: document.getElementById("login-role").value
-  };
+  const email = document.getElementById("login-email").value.trim();
+  const role = document.getElementById("login-role").value;
 
-  try {
-    const res = await fetch("http://localhost:8080/api/auth/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(data)
-    });
+  if (!role) {
+    alert("Please select a role");
+    return;
+  }
 
-    if (!res.ok) {
-      alert("Invalid login details");
-      return;
+  // ✅ BYPASS AUTH: Save directly to localStorage
+  localStorage.setItem("currentUser", email || "User");
+  localStorage.setItem("role", role.toLowerCase());
+
+  console.log("Auth bypassed. Logged in as:", email, "Role:", role);
+
+  // ✅ REDIRECT
+  setTimeout(() => {
+    const roleLower = role.toLowerCase();
+    if (roleLower === "organizer" || roleLower === "admin") {
+      window.location.href = "organizer-dashboard.html";
+    } else {
+      window.location.href = "user-dashboard.html";
     }
+  }, 200);
+}
 
-    const user = await res.json();
+/* ================= INIT USER ================= */
+function initUser() {
+  const user = localStorage.getItem("currentUser");
+  const role = localStorage.getItem("role");
 
-    console.log("LOGIN RESPONSE:", user);
+  if ($("usernameDisplay")) {
+    $("usernameDisplay").textContent = user || "User";
+  }
 
-    // ✅ MUST EXIST
-    if (!user.username || !user.role) {
-      alert("Invalid server response");
-      return;
-    }
-
-    // ✅ SAVE CORRECTLY
-    localStorage.setItem("currentUser", user.username);
-    localStorage.setItem("role", user.role.toLowerCase());
-
-    console.log("Saved in localStorage:",
-      localStorage.getItem("currentUser"),
-      localStorage.getItem("role")
-    );
-
-    // ✅ REDIRECT (DELAY FIX)
-    setTimeout(() => {
-      if (user.role.toLowerCase() === "organizer") {
-        window.location.href = "organizer-dashboard.html";
-      } else {
-        window.location.href = "user-dashboard.html";
-      }
-    }, 200);
-
-  } catch (err) {
-    console.error("Login error:", err);
-    alert("Server error");
+  if ($("pageTitle")) {
+    $("pageTitle").textContent = user
+      ? `Welcome 👋 ${user}`
+      : "Welcome 👋";
+  }
+  
+  if ($("userEmailDisplay")) {
+    $("userEmailDisplay").textContent = user || "";
   }
 }
 async function handleRegister(event) {
   event.preventDefault();
 
-  const data = {
-    username: document.getElementById("reg-username").value.trim(),
-    email: document.getElementById("reg-email").value.trim(),
-    password: document.getElementById("reg-password").value.trim(),
-    role: document.getElementById("reg-role").value
-  };
+  const email = document.getElementById("reg-email").value.trim();
+  const role = document.getElementById("reg-role").value;
 
-  try {
-    const res = await fetch("http://localhost:8080/api/auth/register", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(data)
-    });
-
-    if (!res.ok) {
-      alert("Registration failed");
-      return;
-    }
-
-    alert("Registered successfully!");
-    window.location.href = "login.html";
-
-  } catch (err) {
-    console.error(err);
-    alert("Server error");
+  if (!role) {
+    alert("Please select a role");
+    return;
   }
+
+  alert("✅ Account created (Bypassed)! Redirecting to login...");
+  
+  // Optional: Auto-login after register
+  localStorage.setItem("currentUser", email);
+  localStorage.setItem("role", role.toLowerCase());
+  
+  window.location.href = "login.html";
 }

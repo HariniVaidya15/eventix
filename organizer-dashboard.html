@@ -19,11 +19,11 @@
         <i class="fa-solid fa-cube"></i>
       </div>
       <div class="nav-icons">
-        <div class="nav-item"><i class="fa-solid fa-house"></i>Home</div>
-        <div class="nav-item"><i class="fa-solid fa-user-group"></i>Users</div>
-        <div class="nav-item"><i class="fa-solid fa-list-check"></i>Tasks</div>
-        <div class="nav-item active"><i class="fa-regular fa-calendar-days"></i>Events</div>
-        <div class="nav-item"><i class="fa-solid fa-chart-pie"></i>Stats</div>
+        <div class="nav-item" onclick="switchSection('home', this)"><i class="fa-solid fa-house"></i>Home</div>
+        <div class="nav-item" onclick="switchSection('users', this)"><i class="fa-solid fa-user-group"></i>Users</div>
+        <div class="nav-item" onclick="switchSection('tasks', this)"><i class="fa-solid fa-list-check"></i>Tasks</div>
+        <div class="nav-item active" onclick="switchSection('events', this)"><i class="fa-regular fa-calendar-days"></i>Events</div>
+        <div class="nav-item" onclick="switchSection('stats', this)"><i class="fa-solid fa-chart-pie"></i>Stats</div>
       </div>
       <div class="sidebar-bottom">
         <div class="nav-item"><i class="fa-solid fa-circle-question"></i>Help</div>
@@ -34,10 +34,9 @@
 
     <!-- 2. SECONDARY SIDEBAR (Left Panel) -->
     <div class="left-panel">
-      <!-- Search (moved to top of left panel to match image logic) -->
-      <div class="search-box">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" placeholder="Search">
+      <div class="user-profile" style="margin-bottom: 24px; padding: 0 4px;">
+        <div id="pageTitle" style="font-size: 1.2rem; font-weight: 600; margin-bottom: 4px;">Welcome 👋</div>
+        <div id="userEmailDisplay" style="font-size: 0.85rem; color: var(--text-muted); opacity: 0.7;">user@example.com</div>
       </div>
 
       <button class="btn-create" onclick="openModal()">
@@ -100,7 +99,6 @@
           <div class="icon-btn"><i class="fa-regular fa-bell"></i></div>
           <div class="date-badge"><i class="fa-regular fa-calendar" style="margin-right:8px;"></i> Thursday, 24 Jan 2025</div>
           <div class="user-profile">
-            <img src="https://i.pravatar.cc/100?img=5" alt="User">
             <div>
               <div id="username-display" style="font-weight: 500;">Organizer</div>
               <div style="font-size: 0.7rem; color: var(--text-muted);">Admin</div>
@@ -109,21 +107,104 @@
         </div>
       </div>
 
-      <!-- Calendar Control Header -->
-      <div class="calendar-header">
-        <div class="cal-nav">
-          <div class="icon-btn" style="width:32px; height:32px;"><i class="fa-solid fa-chevron-left"></i></div>
-          <button class="btn-today">Today</button>
-          <div class="icon-btn" style="width:32px; height:32px;"><i class="fa-solid fa-chevron-right"></i></div>
-          <span style="font-size: 1.1rem; font-weight: 500; margin-left: 8px;">Jan - Feb 2025</span>
-        </div>
-        <div class="cal-views">
-          <div class="view-btn">Day</div>
-          <div class="view-btn active">Week</div>
-          <div class="view-btn">Month</div>
-          <div class="view-btn">Year</div>
+      <!-- SECTIONS CONTAINER -->
+      <div id="section-home" class="content-section" style="display: none; padding: 20px;">
+        <h2 style="margin-bottom: 20px;">Home Overview</h2>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+          <div class="section-card" style="text-align: center; padding: 30px;">
+            <i class="fa-solid fa-users" style="font-size: 2rem; color: var(--accent-purple); margin-bottom: 10px;"></i>
+            <h3 style="font-size: 1.2rem;">Total Users</h3>
+            <h1 style="font-size: 2.5rem; margin-top: 10px;">124</h1>
+          </div>
+          <div class="section-card" style="text-align: center; padding: 30px;">
+            <i class="fa-solid fa-calendar-check" style="font-size: 2rem; color: var(--accent-green); margin-bottom: 10px;"></i>
+            <h3 style="font-size: 1.2rem;">Events Hosted</h3>
+            <h1 style="font-size: 2.5rem; margin-top: 10px;">45</h1>
+          </div>
+          <div class="section-card" style="text-align: center; padding: 30px;">
+            <i class="fa-solid fa-list-check" style="font-size: 2rem; color: var(--accent-yellow); margin-bottom: 10px;"></i>
+            <h3 style="font-size: 1.2rem;">Tasks Pending</h3>
+            <h1 style="font-size: 2.5rem; margin-top: 10px;">8</h1>
+          </div>
         </div>
       </div>
+
+      <div id="section-users" class="content-section" style="display: none; padding: 20px;">
+        <h2 style="margin-bottom: 20px;">Manage Users</h2>
+        <div class="section-card">
+          <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <th style="padding: 12px; color: var(--text-muted);">Name</th>
+                <th style="padding: 12px; color: var(--text-muted);">Email</th>
+                <th style="padding: 12px; color: var(--text-muted);">Role</th>
+                <th style="padding: 12px; color: var(--text-muted);">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td style="padding: 12px;">Emily Park</td>
+                <td style="padding: 12px; color: var(--text-muted);">emily@example.com</td>
+                <td style="padding: 12px;"><span style="background: rgba(124,92,252,0.2); color: var(--accent-purple); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;">Organizer</span></td>
+                <td style="padding: 12px; color: var(--accent-green);">Active</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px;">Jimmy McGill</td>
+                <td style="padding: 12px; color: var(--text-muted);">jimmy@example.com</td>
+                <td style="padding: 12px;"><span style="background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;">User</span></td>
+                <td style="padding: 12px; color: var(--accent-green);">Active</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="section-tasks" class="content-section" style="display: none; padding: 20px;">
+        <h2 style="margin-bottom: 20px;">My Tasks</h2>
+        <div class="section-card">
+          <div class="info-row" style="padding: 12px 0; border-bottom: 1px solid var(--border-color);">
+            <input type="checkbox" style="margin-right: 12px; width: 18px; height: 18px; accent-color: var(--accent-purple);">
+            <span style="flex: 1;">Finalize catering menu for Tech Conference</span>
+            <span style="color: var(--accent-yellow); font-size: 0.85rem;">High Priority</span>
+          </div>
+          <div class="info-row" style="padding: 12px 0; border-bottom: 1px solid var(--border-color);">
+            <input type="checkbox" checked style="margin-right: 12px; width: 18px; height: 18px; accent-color: var(--accent-purple);">
+            <span style="flex: 1; text-decoration: line-through; color: var(--text-muted);">Send out speaker invitations</span>
+            <span style="color: var(--text-muted); font-size: 0.85rem;">Completed</span>
+          </div>
+          <div class="info-row" style="padding: 12px 0;">
+            <input type="checkbox" style="margin-right: 12px; width: 18px; height: 18px; accent-color: var(--accent-purple);">
+            <span style="flex: 1;">Book venue for Annual Gala</span>
+            <span style="color: var(--text-muted); font-size: 0.85rem;">Due in 3 days</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="section-stats" class="content-section" style="display: none; padding: 20px;">
+        <h2 style="margin-bottom: 20px;">Platform Statistics</h2>
+        <div class="section-card" style="height: 300px; display: flex; align-items: center; justify-content: center; border: 1px dashed var(--border-color);">
+          <div style="text-align: center; color: var(--text-muted);">
+            <i class="fa-solid fa-chart-line" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+            <p>Detailed statistics and charts will appear here.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="section-events" class="content-section" style="display: block;">
+        <div class="calendar-header">
+          <div class="cal-nav">
+            <div class="icon-btn" style="width:32px; height:32px;"><i class="fa-solid fa-chevron-left"></i></div>
+            <button class="btn-today">Today</button>
+            <div class="icon-btn" style="width:32px; height:32px;"><i class="fa-solid fa-chevron-right"></i></div>
+            <span style="font-size: 1.1rem; font-weight: 500; margin-left: 8px;">Jan - Feb 2025</span>
+          </div>
+          <div class="cal-views">
+            <div class="view-btn">Day</div>
+            <div class="view-btn active">Week</div>
+            <div class="view-btn">Month</div>
+            <div class="view-btn">Year</div>
+          </div>
+        </div>
 
       <!-- Timeline Grid -->
       <div class="timeline-wrapper">
@@ -153,41 +234,13 @@
           
           <!-- Grid Lines & Events -->
           <div class="grid-lines">
-            <!-- Sample Event Blocks based on Image -->
-            
-            <!-- Tuesday 2PM - Green -->
-            <div class="event-block green" style="top: 85px; left: 29%; width: 13%;">
-              <div class="ev-title">Pharmacy Foll... <i class="fa-solid fa-video"></i></div>
-              <div class="ev-time">2:00 - 2:30 PM</div>
-            </div>
-
-            <!-- Wednesday 4PM - Yellow -->
-            <div class="event-block yellow" style="top: 245px; left: 0%; width: 13%;">
-              <div class="ev-title">Quarterly review <i class="fa-solid fa-video"></i></div>
-              <div class="ev-time">4:00 - 5:00 PM</div>
-            </div>
-
-            <!-- Wednesday 3PM - Pink (cut off in image, placed approximate) -->
-            <div class="event-block pink" style="top: 165px; left: 43%; width: 13%;">
-              <div class="ev-title">Quarterly...</div>
-              <div class="ev-time">3:00 - 4:00 PM</div>
-            </div>
-
-            <!-- Wednesday 6PM - Pink -->
-            <div class="event-block pink" style="top: 405px; left: 14.5%; width: 13%;">
-              <div class="ev-title">Follow-up consu... <i class="fa-solid fa-video"></i></div>
-              <div class="ev-time">6:00 - 7:00 PM</div>
-            </div>
-
-            <!-- Wednesday 7PM - Green -->
-            <div class="event-block green" style="top: 485px; left: 14.5%; width: 13%;">
-              <div class="ev-title">Case review me... <i class="fa-solid fa-video"></i></div>
-              <div class="ev-time">7:00 - 8:00 PM</div>
-            </div>
-
+            <!-- Dynamically created events will appear here -->
           </div>
         </div>
       </div>
+      <!-- END section-events -->
+      </div>
+    </div>
     </div>
 
   </div>
@@ -199,7 +252,7 @@
       <h3 class="modal-title">Create event</h3>
       
       <!-- ID mappings for script.js compatibility -->
-      <input type="text" id="title" class="dark-input" placeholder="Newcomers onboarding" style="font-size: 1.1rem; border-radius: 8px;">
+      <input type="text" id="title" class="dark-input" placeholder="Event title..." style="font-size: 1.1rem; border-radius: 8px;">
       
       <div class="toggle-group">
         <div class="toggle-btn active">Event</div>
@@ -210,8 +263,8 @@
       <!-- Time & Date -->
       <div class="section-card">
         <div class="section-title">Time & Date <span class="edit-link">Edit</span></div>
-        <div class="info-row"><i class="fa-regular fa-clock"></i> <input type="time" id="time" value="08:15" style="background:transparent; border:none; color:white; outline:none; font-family:'Outfit';"></div>
-        <div class="info-row"><i class="fa-regular fa-calendar"></i> <input type="date" id="date" value="2025-01-29" style="background:transparent; border:none; color:var(--text-muted); outline:none; font-family:'Outfit';"></div>
+        <div class="info-row"><i class="fa-regular fa-clock"></i> <input type="time" id="time" value="" style="background:transparent; border:none; color:white; outline:none; font-family:'Outfit';"></div>
+        <div class="info-row"><i class="fa-regular fa-calendar"></i> <input type="date" id="date" value="" style="background:transparent; border:none; color:var(--text-muted); outline:none; font-family:'Outfit';"></div>
         <div class="info-row"><i class="fa-solid fa-rotate-right"></i> Doesn't repeat</div>
         
         <!-- Hidden required fields for script.js compatibility -->
@@ -231,7 +284,7 @@
       <!-- Location -->
       <div class="section-card">
         <div class="section-title">Location <div style="width:32px; height:18px; background:var(--accent-purple); border-radius:10px; position:relative;"><div style="width:14px; height:14px; background:white; border-radius:50%; position:absolute; right:2px; top:2px;"></div></div></div>
-        <div class="info-row"><i class="fa-solid fa-video"></i> <input type="text" id="location" value="meet.google.com/xyz" style="background:transparent; border:none; color:var(--text-muted); outline:none; font-family:'Outfit'; width:100%;"></div>
+        <div class="info-row"><i class="fa-solid fa-video"></i> <input type="text" id="location" placeholder="e.g. meet.google.com/xyz" value="" style="background:transparent; border:none; color:var(--text-muted); outline:none; font-family:'Outfit'; width:100%;"></div>
         <div class="info-row" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border-color);"><i class="fa-solid fa-location-dot"></i> Add Google map link</div>
         <div class="info-row" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border-color);"><i class="fa-solid fa-pen"></i> Add a note</div>
       </div>
