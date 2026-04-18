@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login – EventiX</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="auth-body">
+
+  <div class="auth-wrapper">
+    <!-- LEFT SIDE: IMAGE -->
+    <div class="auth-image-side">
+      <a href="index.html" class="back-btn">Back to website →</a>
+      <div class="auth-image-content">
+        <h1 class="auth-logo">EventiX</h1>
+      </div>
+      <div class="auth-image-content">
+        <h2 class="auth-quote">Capturing Moments,<br>Creating Memories</h2>
+        <div class="auth-dots">
+          <div class="auth-dot active"></div>
+          <div class="auth-dot"></div>
+          <div class="auth-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: FORM -->
+    <div class="auth-form-side">
+      <h2>Welcome back</h2>
+      <p class="sub-text">Don't have an account? <a href="register.html">Sign up</a></p>
+
+      <form onsubmit="loginUser(event)" class="split-form" autocomplete="off">
+        
+        <input type="text" id="login-username" placeholder="Username" required autocomplete="off">
+        <input type="password" id="login-password" placeholder="Enter your password" required autocomplete="new-password">
+
+        <select id="login-role" required>
+          <option value="" disabled selected hidden>Select your role</option>
+          <option value="user">User</option>
+          <option value="organizer">Organizer</option>
+        </select>
+
+        <button type="submit" class="btn-auth">Log in</button>
+      </form>
+
+      <div class="auth-divider">
+        <span>Or log in with</span>
+      </div>
+
+      <div class="social-buttons">
+        <button class="btn-social">
+          <i class="fa-brands fa-google" style="color: #ea4335;"></i> Google
+        </button>
+        <button class="btn-social">
+          <i class="fa-brands fa-apple"></i> Apple
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+</body>
+</html>

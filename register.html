@@ -1,0 +1,74 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register – EventiX</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="auth-body">
+
+  <div class="auth-wrapper">
+    <!-- LEFT SIDE: IMAGE -->
+    <div class="auth-image-side">
+      <a href="index.html" class="back-btn">Back to website →</a>
+      <div class="auth-image-content">
+        <h1 class="auth-logo">EventiX</h1>
+      </div>
+      <div class="auth-image-content">
+        <h2 class="auth-quote">Capturing Moments,<br>Creating Memories</h2>
+        <div class="auth-dots">
+          <div class="auth-dot active"></div>
+          <div class="auth-dot"></div>
+          <div class="auth-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: FORM -->
+    <div class="auth-form-side">
+      <h2>Create an account</h2>
+      <p class="sub-text">Already have an account? <a href="login.html">Log in</a></p>
+
+      <form onsubmit="handleRegister(event)" class="split-form" autocomplete="off">
+        
+        <input type="text" id="reg-username" placeholder="Username" required autocomplete="off">
+        <input type="email" id="reg-email" placeholder="Email" required autocomplete="off">
+        <input type="password" id="reg-password" placeholder="Enter your password" required autocomplete="new-password">
+
+        <select id="reg-role" required>
+          <option value="" disabled selected hidden>Select your role</option>
+          <option value="user">User</option>
+          <option value="organizer">Organizer</option>
+        </select>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="terms" required>
+          <label for="terms">I agree to the <a href="#">Terms & Conditions</a></label>
+        </div>
+
+        <button type="submit" class="btn-auth">Create account</button>
+      </form>
+
+      <div class="auth-divider">
+        <span>Or register with</span>
+      </div>
+
+      <div class="social-buttons">
+        <button class="btn-social">
+          <i class="fa-brands fa-google" style="color: #ea4335;"></i> Google
+        </button>
+        <button class="btn-social">
+          <i class="fa-brands fa-apple"></i> Apple
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+</body>
+</html>

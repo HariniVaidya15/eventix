@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Organizer Dashboard - EventiX</title>
+  <!-- Load the new Dark Calendar CSS -->
+  <link rel="stylesheet" href="dark-calendar.css">
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    
+    <!-- 1. PRIMARY SIDEBAR -->
+    <div class="primary-sidebar">
+      <div class="brand-icon">
+        <i class="fa-solid fa-cube"></i>
+      </div>
+      <div class="nav-icons">
+        <div class="nav-item"><i class="fa-solid fa-house"></i>Home</div>
+        <div class="nav-item"><i class="fa-solid fa-user-group"></i>Users</div>
+        <div class="nav-item"><i class="fa-solid fa-list-check"></i>Tasks</div>
+        <div class="nav-item active"><i class="fa-regular fa-calendar-days"></i>Events</div>
+        <div class="nav-item"><i class="fa-solid fa-chart-pie"></i>Stats</div>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="nav-item"><i class="fa-solid fa-circle-question"></i>Help</div>
+        <div class="nav-item"><i class="fa-solid fa-gear"></i>Settings</div>
+        <div class="nav-item" onclick="logout()"><i class="fa-solid fa-arrow-right-from-bracket"></i>Log out</div>
+      </div>
+    </div>
+
+    <!-- 2. SECONDARY SIDEBAR (Left Panel) -->
+    <div class="left-panel">
+      <!-- Search (moved to top of left panel to match image logic) -->
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search">
+      </div>
+
+      <button class="btn-create" onclick="openModal()">
+        <i class="fa-solid fa-plus"></i> Create
+      </button>
+
+      <!-- Mini Calendar Shell -->
+      <div class="mini-calendar">
+        <div class="mini-cal-header">
+          <i class="fa-solid fa-chevron-left" style="cursor:pointer; color: var(--text-muted);"></i>
+          <span style="font-size: 0.95rem; font-weight: 500;">January 2025</span>
+          <i class="fa-solid fa-chevron-right" style="cursor:pointer; color: var(--text-muted);"></i>
+        </div>
+        <div class="mini-cal-grid">
+          <div class="mini-cal-day">SU</div><div class="mini-cal-day">MO</div><div class="mini-cal-day">TU</div><div class="mini-cal-day">WE</div><div class="mini-cal-day">TH</div><div class="mini-cal-day">FR</div><div class="mini-cal-day">SA</div>
+          
+          <div class="mini-cal-date muted">29</div><div class="mini-cal-date muted">30</div><div class="mini-cal-date muted">31</div>
+          <div class="mini-cal-date">1</div><div class="mini-cal-date">2</div><div class="mini-cal-date">3</div><div class="mini-cal-date">4</div>
+          <div class="mini-cal-date">5</div><div class="mini-cal-date">6</div><div class="mini-cal-date">7</div><div class="mini-cal-date">8</div><div class="mini-cal-date">9</div><div class="mini-cal-date">10</div><div class="mini-cal-date">11</div>
+          <div class="mini-cal-date">12</div><div class="mini-cal-date">13</div><div class="mini-cal-date">14</div><div class="mini-cal-date">15</div><div class="mini-cal-date">16</div><div class="mini-cal-date">17</div><div class="mini-cal-date">18</div>
+          <div class="mini-cal-date">19</div><div class="mini-cal-date">20</div><div class="mini-cal-date">21</div><div class="mini-cal-date">22</div><div class="mini-cal-date">23</div><div class="mini-cal-date active">24</div><div class="mini-cal-date">25</div>
+          <div class="mini-cal-date">26</div><div class="mini-cal-date">27</div><div class="mini-cal-date">28</div><div class="mini-cal-date">29</div><div class="mini-cal-date">30</div><div class="mini-cal-date">31</div><div class="mini-cal-date muted">1</div>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="panel-section">
+        <h3>Categories</h3>
+        <div class="category-list">
+          <label class="cat-item">
+            <input type="checkbox" checked class="checkbox-app"> Appointments
+          </label>
+          <label class="cat-item">
+            <input type="checkbox" checked class="checkbox-evt"> Events
+          </label>
+          <label class="cat-item">
+            <input type="checkbox" checked class="checkbox-tsk"> Tasks
+          </label>
+        </div>
+      </div>
+
+      <!-- Today Agenda -->
+      <div class="panel-section">
+        <h3>Today <i class="fa-solid fa-chevron-up" style="float:right; font-size:0.8rem; margin-top:4px;"></i></h3>
+        <div class="agenda-card">
+          <div class="agenda-title yellow">Quarterly review <i class="fa-solid fa-video" style="margin-left:auto;"></i></div>
+          <div class="agenda-time"><i class="fa-regular fa-clock"></i> 3:00 - 4:00 PM</div>
+          <a href="#" class="agenda-link"><i class="fa-solid fa-link"></i> meet.google.com/xyz</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 3. MAIN CONTENT (Weekly Calendar) -->
+    <div class="main-area">
+      <!-- Topbar Right -->
+      <div class="topbar" style="justify-content: flex-end;">
+        <div class="top-actions">
+          <div class="icon-btn"><i class="fa-regular fa-comment-dots"></i></div>
+          <div class="icon-btn"><i class="fa-regular fa-bell"></i></div>
+          <div class="date-badge"><i class="fa-regular fa-calendar" style="margin-right:8px;"></i> Thursday, 24 Jan 2025</div>
+          <div class="user-profile">
+            <img src="https://i.pravatar.cc/100?img=5" alt="User">
+            <div>
+              <div id="username-display" style="font-weight: 500;">Organizer</div>
+              <div style="font-size: 0.7rem; color: var(--text-muted);">Admin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar Control Header -->
+      <div class="calendar-header">
+        <div class="cal-nav">
+          <div class="icon-btn" style="width:32px; height:32px;"><i class="fa-solid fa-chevron-left"></i></div>
+          <button class="btn-today">Today</button>
+          <div class="icon-btn" style="width:32px; height:32px;"><i class="fa-solid fa-chevron-right"></i></div>
+          <span style="font-size: 1.1rem; font-weight: 500; margin-left: 8px;">Jan - Feb 2025</span>
+        </div>
+        <div class="cal-views">
+          <div class="view-btn">Day</div>
+          <div class="view-btn active">Week</div>
+          <div class="view-btn">Month</div>
+          <div class="view-btn">Year</div>
+        </div>
+      </div>
+
+      <!-- Timeline Grid -->
+      <div class="timeline-wrapper">
+        <div class="timeline-header">
+          <div style="border-right: 1px solid var(--border-color); display:flex; align-items:center; justify-content:center; font-size:0.75rem; color:var(--text-muted);">EST<br>GMT-5</div>
+          <div class="timeline-day"> <span class="day-name">SU</span> <span class="day-num">21</span> </div>
+          <div class="timeline-day"> <span class="day-name">MO</span> <span class="day-num">22</span> </div>
+          <div class="timeline-day"> <span class="day-name">TU</span> <span class="day-num">23</span> </div>
+          <div class="timeline-day active"> <span class="day-name">WE</span> <span class="day-num">24</span> </div>
+          <div class="timeline-day"> <span class="day-name">TH</span> <span class="day-num">25</span> </div>
+          <div class="timeline-day"> <span class="day-name">FR</span> <span class="day-num">26</span> </div>
+          <div class="timeline-day"> <span class="day-name">SA</span> <span class="day-num">27</span> </div>
+        </div>
+
+        <div class="timeline-grid">
+          <!-- Time Column -->
+          <div class="time-col">
+            <div class="time-slot">1 PM</div>
+            <div class="time-slot">2 PM</div>
+            <div class="time-slot">3 PM</div>
+            <div class="time-slot">4 PM</div>
+            <div class="time-slot">5 PM</div>
+            <div class="time-slot">6 PM</div>
+            <div class="time-slot">7 PM</div>
+            <div class="time-slot">8 PM</div>
+          </div>
+          
+          <!-- Grid Lines & Events -->
+          <div class="grid-lines">
+            <!-- Sample Event Blocks based on Image -->
+            
+            <!-- Tuesday 2PM - Green -->
+            <div class="event-block green" style="top: 85px; left: 29%; width: 13%;">
+              <div class="ev-title">Pharmacy Foll... <i class="fa-solid fa-video"></i></div>
+              <div class="ev-time">2:00 - 2:30 PM</div>
+            </div>
+
+            <!-- Wednesday 4PM - Yellow -->
+            <div class="event-block yellow" style="top: 245px; left: 0%; width: 13%;">
+              <div class="ev-title">Quarterly review <i class="fa-solid fa-video"></i></div>
+              <div class="ev-time">4:00 - 5:00 PM</div>
+            </div>
+
+            <!-- Wednesday 3PM - Pink (cut off in image, placed approximate) -->
+            <div class="event-block pink" style="top: 165px; left: 43%; width: 13%;">
+              <div class="ev-title">Quarterly...</div>
+              <div class="ev-time">3:00 - 4:00 PM</div>
+            </div>
+
+            <!-- Wednesday 6PM - Pink -->
+            <div class="event-block pink" style="top: 405px; left: 14.5%; width: 13%;">
+              <div class="ev-title">Follow-up consu... <i class="fa-solid fa-video"></i></div>
+              <div class="ev-time">6:00 - 7:00 PM</div>
+            </div>
+
+            <!-- Wednesday 7PM - Green -->
+            <div class="event-block green" style="top: 485px; left: 14.5%; width: 13%;">
+              <div class="ev-title">Case review me... <i class="fa-solid fa-video"></i></div>
+              <div class="ev-time">7:00 - 8:00 PM</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FLOATING MODAL (Matches Image exactly) -->
+  <div id="eventModal" class="dark-modal-overlay">
+    <div class="dark-modal">
+      <i class="fa-solid fa-xmark close-dark" onclick="closeModal()"></i>
+      <h3 class="modal-title">Create event</h3>
+      
+      <!-- ID mappings for script.js compatibility -->
+      <input type="text" id="title" class="dark-input" placeholder="Newcomers onboarding" style="font-size: 1.1rem; border-radius: 8px;">
+      
+      <div class="toggle-group">
+        <div class="toggle-btn active">Event</div>
+        <div class="toggle-btn">Task</div>
+        <div class="toggle-btn">Appointment</div>
+      </div>
+
+      <!-- Time & Date -->
+      <div class="section-card">
+        <div class="section-title">Time & Date <span class="edit-link">Edit</span></div>
+        <div class="info-row"><i class="fa-regular fa-clock"></i> <input type="time" id="time" value="08:15" style="background:transparent; border:none; color:white; outline:none; font-family:'Outfit';"></div>
+        <div class="info-row"><i class="fa-regular fa-calendar"></i> <input type="date" id="date" value="2025-01-29" style="background:transparent; border:none; color:var(--text-muted); outline:none; font-family:'Outfit';"></div>
+        <div class="info-row"><i class="fa-solid fa-rotate-right"></i> Doesn't repeat</div>
+        
+        <!-- Hidden required fields for script.js compatibility -->
+        <input type="hidden" id="category" value="Events">
+        <input type="hidden" id="price" value="0">
+        <input type="hidden" id="tickets" value="100">
+        <input type="hidden" id="description" value="Created via new dark modal">
+      </div>
+
+      <!-- Guest Information -->
+      <div class="section-card">
+        <div class="section-title">Guest information <span class="edit-link">Edit</span></div>
+        <div class="pill">Dr. Jimmy McGill</div>
+        <div class="pill">Dr. Emily Park</div>
+      </div>
+
+      <!-- Location -->
+      <div class="section-card">
+        <div class="section-title">Location <div style="width:32px; height:18px; background:var(--accent-purple); border-radius:10px; position:relative;"><div style="width:14px; height:14px; background:white; border-radius:50%; position:absolute; right:2px; top:2px;"></div></div></div>
+        <div class="info-row"><i class="fa-solid fa-video"></i> <input type="text" id="location" value="meet.google.com/xyz" style="background:transparent; border:none; color:var(--text-muted); outline:none; font-family:'Outfit'; width:100%;"></div>
+        <div class="info-row" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border-color);"><i class="fa-solid fa-location-dot"></i> Add Google map link</div>
+        <div class="info-row" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border-color);"><i class="fa-solid fa-pen"></i> Add a note</div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <!-- MUST have .btn-primary class for script.js to target and disable it -->
+        <button class="btn-save btn-primary" onclick="handlePublishEvent(event)">Create event</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

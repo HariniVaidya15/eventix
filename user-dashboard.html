@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard – EventiX</title>
+
+  <link rel="stylesheet" href="user-dashboard.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <h2 class="logo">EventiX</h2>
+
+    <ul class="menu">
+      <li onclick="setSection('discover', this)" class="active">Discover</li>
+      <li onclick="setSection('myEvents', this)">My Events</li>
+      <li onclick="setSection('calendar', this)">Calendar</li>
+      <li onclick="setSection('profile', this)">Profile</li>
+    </ul>
+
+    <div class="sidebar-bottom">
+      <div class="profile-box">
+        👤 <span id="usernameDisplay">User</span>
+      </div>
+
+      <button onclick="logout()" class="logout-btn">Logout</button>
+    </div>
+
+  </aside>
+<!-- MAIN -->
+<main class="main-content">
+
+  <!-- ================= DISCOVER ================= -->
+  <div id="discover" class="section">
+
+    <!-- TOP HEADER -->
+    <div class="top-header">
+
+      <!-- GREETING -->
+      <div class="greeting">
+        <h2 id="greetingText"></h2>
+        <p class="sub-text">
+          Welcome back, find your next unforgettable experience
+        </p>
+      </div>
+
+      <!-- SEARCH -->
+      <input type="text" id="searchInput" class="search-bar" placeholder="Search events...">
+
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="card">
+        <p>Total Events</p>
+        <h3 id="totalEvents">0</h3>
+      </div>
+
+      <div class="card">
+        <p>Registered</p>
+        <h3 id="registeredEvents">0</h3>
+      </div>
+
+      <div class="card">
+        <p>Upcoming</p>
+        <h3 id="upcomingEvents">0</h3>
+      </div>
+    </div>
+
+    <!-- EVENTS -->
+    <h3 style="margin-top:20px;">All Events</h3>
+    <div id="discoverList"></div>
+
+  </div>
+
+  <!-- ================= MY EVENTS ================= -->
+  <div id="myEvents" class="section hidden">
+
+    <!-- MAIN TITLE -->
+    <h2 style="text-transform: uppercase; font-size: 22px; font-weight: 600;">
+      My Events
+    </h2>
+
+    <!-- SUB TEXT -->
+    <p style="color: #888; margin-top: 5px;">
+      Your registered events
+    </p>
+
+    <!-- SECOND HEADING -->
+    <h3 style="margin-top: 25px; text-transform: uppercase;">
+      My Registrations
+    </h3>
+
+    <!-- EMPTY STATE -->
+    <div id="registrationBox" style="margin-top: 15px;"></div>
+
+  </div>
+
+  <!-- ================= CALENDAR ================= -->
+  <div id="calendar" class="section hidden">
+    <h3>📅 Calendar</h3>
+    <p>Coming soon...</p>
+  </div>
+
+  <!-- ================= PROFILE ================= -->
+  <div id="profile" class="section hidden">
+    <h3>👤 Profile</h3>
+    <p id="profileInfo"></p>
+  </div>
+
+</main>
+</div>
+<!-- BOOKING MODAL -->
+<div id="bookingModal" class="modal" style="display:none;">
+
+  <div class="modal-content">
+
+    <span class="close-btn" onclick="closeBooking()">✖</span>
+
+    <h3>🎟 Book Tickets</h3>
+
+    <p id="eventName"></p>
+    <p>Price per ticket: <strong id="ticketPrice"></strong></p>
+
+    <input type="number" id="quantity" value="1" min="1" oninput="updateTotal()">
+
+    <p>Total: ₹<span id="totalPrice">0</span></p>
+
+    <button onclick="payNow()" class="publish-btn">
+      Pay Now
+    </button>
+
+  </div>
+
+</div>
+<script src="user-dashboard.js"></script>
+</body>
+</html>
